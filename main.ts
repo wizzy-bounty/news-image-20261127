@@ -410,6 +410,7 @@ interface Story {
   cat: string;
   headline: string;
   sub: string;
+  why: string;
   stat: string;
   source: string;
   scene: Scene;
@@ -419,31 +420,45 @@ interface Story {
 }
 
 const STORIES: Story[] = [
-  { n: 1, region: 'EUROPE', cat: 'DIPLOMACY', headline: "ZELENSKY: PUTIN CAN'T BE A FRIEND", sub: "TRUMP'S 'MY FRIEND' IS 'STRANGE', HE TELLS BBC. AIR DEFENCE IN DEFICIT", stat: '2022', source: 'BBC', scene: sceneSpeech, tint: SKY, lon: 30, lat: 50 },
-  { n: 2, region: 'MIDDLE EAST', cat: 'CONFLICT', headline: 'DRONE ROW OVER 2 DEAD ITALIANS', sub: 'ROME: IRANIAN-MADE DRONE HIT KUWAIT SITE. TEHRAN DENIES, OFFERS PROBE', stat: '2', source: 'REUTERS', scene: sceneDrone, tint: [252, 232, 220], lon: 47, lat: 29 },
-  { n: 3, region: 'EUROPE', cat: 'SUMMIT', headline: 'EU SUMMIT ENDS WITH NO DEAL', sub: '24 STATES BACK €45BN UKRAINE LOAN. BUDGET TALKS RETURN 17-18 DEC', stat: '€45BN', source: 'REUTERS', scene: sceneEu, tint: SKY, lon: 4, lat: 50 },
-  { n: 4, region: 'ASIA', cat: 'ELECTION', headline: '30 WARPLANES CIRCLE TAIWAN', sub: '26 CROSSED MEDIAN LINE ON EVE OF LOCAL VOTE IN 22 CITIES, COUNTIES', stat: '30', source: 'REUTERS', scene: sceneJet, tint: [252, 232, 220], lon: 121, lat: 25 },
-  { n: 5, region: 'OCEANIA', cat: 'ELECTION', headline: 'NZ COALITION ONE SEAT SHORT', sub: 'FINAL COUNT: 65 OF 130. NEW OPPORTUNITY PARTY, 7 SEATS, HOLDS BALANCE', stat: '65/130', source: 'REUTERS', scene: sceneSeats, tint: [232, 244, 224], lon: 174, lat: -41 },
-  { n: 6, region: 'N AMERICA', cat: 'COURTS', headline: 'QUEBEC SYMBOLS BAN UPHELD', sub: 'SUPREME COURT BACKS BILL 21 IN 520-PAGE RULING. RIGHTS GROUPS PROTEST', stat: '6-1', source: 'AP', scene: sceneScales, tint: [240, 236, 248], lon: -72, lat: 47 },
-  { n: 7, region: 'N AMERICA', cat: 'WEATHER', headline: 'STORM CUTS POWER ACROSS US EAST', sub: "961,000 LOST POWER AT PEAK. MACY'S PARADE POSTPONED FIRST TIME IN 100 YRS", stat: '961K', source: 'REUTERS', scene: sceneStorm, tint: SKY, lon: -76, lat: 37 },
-  { n: 8, region: 'N AMERICA', cat: 'ECONOMY', headline: 'US TRADE GAP WIDENS TO $149.5BN', sub: 'OCTOBER IMPORTS HIT RECORD $365.3BN AS AI CAPITAL GOODS SURGE', stat: '$149.5BN', source: 'CENSUS', scene: sceneChart, tint: [232, 244, 224], lon: -98, lat: 40 },
-  { n: 9, region: 'AFRICA', cat: 'HEALTH', headline: 'CONGO EBOLA PASSES 12,000 CASES', sub: '12,021 CASES, 5,904 DEAD. FIGHTING IN ITURI DISRUPTS THE RESPONSE', stat: '12,021', source: 'WHO', scene: sceneVirus, tint: [252, 232, 220], lon: 23, lat: -3 },
-  { n: 10, region: 'AFRICA', cat: 'COURTS', headline: 'KENYA CULT LEADER CONVICTED', sub: 'MACKENZIE GUILTY ON 123 MANSLAUGHTER COUNTS. ALREADY SERVING 200 YEARS', stat: '123', source: 'AL JAZEERA', scene: sceneGavel, tint: [240, 236, 248], lon: 37, lat: 0 },
-  { n: 11, region: 'ANTARCTICA', cat: 'CLIMATE', headline: 'SEA ICE AT RECORD LOW', sub: 'MID-OCTOBER EXTENT 12% BELOW AVERAGE, LOWEST SINCE RECORDS BEGAN 1979', stat: '-12%', source: 'AAD', scene: scenePenguin, tint: SKY, lon: 20, lat: -57 },
-  { n: 12, region: 'EUROPE', cat: 'ELECTION', headline: "HOUSING DECIDES SPAIN'S VOTE", sub: 'SNAP ELECTION SUNDAY. FEIJOO PROMISES 1 MILLION HOMES, PP AHEAD IN POLLS', stat: '1M', source: 'BBC', scene: sceneHouse, tint: [232, 244, 224], lon: -4, lat: 40 },
-  { n: 13, region: 'S. AMERICA', cat: 'ECONOMY', headline: "BANKER TO RUN BRAZIL'S FINANCES", sub: 'LULA PICKS BRADESCO CHAIR TRABUCO. REAL JUMPS 2.4% AS MARKETS RALLY', stat: '+2.4%', source: 'BLOOMBERG', scene: sceneBank, tint: [232, 244, 224], lon: -52, lat: -10 },
-  { n: 14, region: 'ASIA', cat: 'JUSTICE', headline: 'MYANMAR DEFIES WORLD COURT', sub: 'ICJ FOUND GENOCIDE, 9-6: FIRST STATE HELD RESPONSIBLE. JUNTA REJECTS ORDERS', stat: '9-6', source: 'REUTERS', scene: sceneCourt, tint: [240, 236, 248], lon: 96, lat: 21 },
-  { n: 15, region: 'ASIA', cat: 'JUSTICE', headline: 'DUTERTE TRIAL OPENS MONDAY', sub: '3 COUNTS AT THE HAGUE: 84 MURDERS ALLEGED, 500+ VICTIMS REPRESENTED', stat: '3', source: 'ICC', scene: sceneCourt, tint: [252, 232, 220], lon: 122, lat: 13 },
-  { n: 16, region: 'GLOBAL', cat: 'DIPLOMACY', headline: 'TRUMP: PUTIN WELCOME AT G20', sub: 'FLORIDA SUMMIT 14-15 DEC. TRUMP DOUBTS PUTIN WILL ATTEND', stat: 'DEC 14', source: 'AJP', scene: sceneGlobe, tint: SKY, lon: -81, lat: 25 },
+  { n: 1, region: 'EUROPE', cat: 'DIPLOMACY', headline: "ZELENSKY: PUTIN CAN'T BE A FRIEND", sub: "TRUMP'S 'MY FRIEND' IS 'STRANGE', HE TELLS BBC. AIR DEFENCE IN DEFICIT", why: 'WHY: ALLIES SPLIT ON MOSCOW', stat: '2022', source: 'BBC', scene: sceneSpeech, tint: SKY, lon: 30, lat: 50 },
+  { n: 2, region: 'MIDDLE EAST', cat: 'CONFLICT', headline: 'DRONE ROW OVER 2 DEAD ITALIANS', sub: 'ROME: IRANIAN-MADE DRONE HIT KUWAIT SITE. TEHRAN DENIES, OFFERS PROBE', why: 'WHY: GULF STRIKE RAISES ESCALATION', stat: '2', source: 'REUTERS', scene: sceneDrone, tint: [252, 232, 220], lon: 47, lat: 29 },
+  { n: 3, region: 'EUROPE', cat: 'SUMMIT', headline: 'EU SUMMIT ENDS WITH NO DEAL', sub: '24 STATES BACK €45BN UKRAINE LOAN. BUDGET TALKS RETURN 17-18 DEC', why: 'WHY: UKRAINE FUNDING STILL UNSETTLED', stat: '€45BN', source: 'REUTERS', scene: sceneEu, tint: SKY, lon: 4, lat: 50 },
+  { n: 4, region: 'ASIA', cat: 'ELECTION', headline: '30 WARPLANES CIRCLE TAIWAN', sub: '26 CROSSED MEDIAN LINE ON EVE OF LOCAL VOTE IN 22 CITIES, COUNTIES', why: 'WHY: PRESSURE BEFORE TAIWAN VOTE', stat: '30', source: 'REUTERS', scene: sceneJet, tint: [252, 232, 220], lon: 121, lat: 25 },
+  { n: 5, region: 'OCEANIA', cat: 'ELECTION', headline: 'NZ COALITION ONE SEAT SHORT', sub: 'FINAL COUNT: 65 OF 130. NEW OPPORTUNITY PARTY, 7 SEATS, HOLDS BALANCE', why: 'WHY: SMALL PARTY HOLDS POWER', stat: '65/130', source: 'REUTERS', scene: sceneSeats, tint: [232, 244, 224], lon: 174, lat: -41 },
+  { n: 6, region: 'N AMERICA', cat: 'COURTS', headline: 'QUEBEC SYMBOLS BAN UPHELD', sub: 'SUPREME COURT BACKS BILL 21 IN 520-PAGE RULING. RIGHTS GROUPS PROTEST', why: 'WHY: SECULARISM FIGHT GOES ON', stat: '6-1', source: 'AP', scene: sceneScales, tint: [240, 236, 248], lon: -72, lat: 47 },
+  { n: 7, region: 'N AMERICA', cat: 'WEATHER', headline: 'STORM CUTS POWER ACROSS US EAST', sub: "961,000 LOST POWER AT PEAK. MACY'S PARADE POSTPONED FIRST TIME IN 100 YRS", why: 'WHY: GRID FAILS IN HOLIDAY WEEK', stat: '961K', source: 'REUTERS', scene: sceneStorm, tint: SKY, lon: -76, lat: 37 },
+  { n: 8, region: 'N AMERICA', cat: 'ECONOMY', headline: 'US TRADE GAP WIDENS TO $149.5BN', sub: 'OCTOBER IMPORTS HIT RECORD $365.3BN AS AI CAPITAL GOODS SURGE', why: 'WHY: AI IMPORTS DRIVE DEFICIT', stat: '$149.5BN', source: 'CENSUS', scene: sceneChart, tint: [232, 244, 224], lon: -98, lat: 40 },
+  { n: 9, region: 'AFRICA', cat: 'HEALTH', headline: 'CONGO EBOLA PASSES 12,000 CASES', sub: '12,021 CASES, 5,904 DEAD. FIGHTING IN ITURI DISRUPTS THE RESPONSE', why: 'WHY: WAR SLOWS EBOLA FIGHT', stat: '12,021', source: 'WHO', scene: sceneVirus, tint: [252, 232, 220], lon: 23, lat: -3 },
+  { n: 10, region: 'AFRICA', cat: 'COURTS', headline: 'KENYA CULT LEADER CONVICTED', sub: 'MACKENZIE GUILTY ON 123 MANSLAUGHTER COUNTS. ALREADY SERVING 200 YEARS', why: 'WHY: JUSTICE FOR CULT VICTIMS', stat: '123', source: 'AL JAZEERA', scene: sceneGavel, tint: [240, 236, 248], lon: 37, lat: 0 },
+  { n: 11, region: 'ANTARCTICA', cat: 'CLIMATE', headline: 'SEA ICE AT RECORD LOW', sub: 'MID-OCTOBER EXTENT 12% BELOW AVERAGE, LOWEST SINCE RECORDS BEGAN 1979', why: 'WHY: POLAR ICE AT RECORD LOW', stat: '-12%', source: 'AAD', scene: scenePenguin, tint: SKY, lon: 20, lat: -57 },
+  { n: 12, region: 'EUROPE', cat: 'ELECTION', headline: "HOUSING DECIDES SPAIN'S VOTE", sub: 'SNAP ELECTION SUNDAY. FEIJOO PROMISES 1 MILLION HOMES, PP AHEAD IN POLLS', why: 'WHY: HOMES SWING SPAIN VOTE', stat: '1M', source: 'BBC', scene: sceneHouse, tint: [232, 244, 224], lon: -4, lat: 40 },
+  { n: 13, region: 'S. AMERICA', cat: 'ECONOMY', headline: "BANKER TO RUN BRAZIL'S FINANCES", sub: 'LULA PICKS BRADESCO CHAIR TRABUCO. REAL JUMPS 2.4% AS MARKETS RALLY', why: 'WHY: MARKETS TRUST NEW TEAM', stat: '+2.4%', source: 'BLOOMBERG', scene: sceneBank, tint: [232, 244, 224], lon: -52, lat: -10 },
+  { n: 14, region: 'ASIA', cat: 'JUSTICE', headline: 'MYANMAR DEFIES WORLD COURT', sub: 'ICJ FOUND GENOCIDE, 9-6: FIRST STATE HELD RESPONSIBLE. JUNTA REJECTS ORDERS', why: 'WHY: COURT RULING TESTED', stat: '9-6', source: 'REUTERS', scene: sceneCourt, tint: [240, 236, 248], lon: 96, lat: 21 },
+  { n: 15, region: 'ASIA', cat: 'JUSTICE', headline: 'DUTERTE TRIAL OPENS MONDAY', sub: '3 COUNTS AT THE HAGUE: 84 MURDERS ALLEGED, 500+ VICTIMS REPRESENTED', why: 'WHY: DRUG WAR FACES JUDGES', stat: '3', source: 'ICC', scene: sceneCourt, tint: [252, 232, 220], lon: 122, lat: 13 },
+  { n: 16, region: 'GLOBAL', cat: 'DIPLOMACY', headline: 'TRUMP: PUTIN WELCOME AT G20', sub: 'FLORIDA SUMMIT 14-15 DEC. TRUMP DOUBTS PUTIN WILL ATTEND', why: 'WHY: G20 DIPLOMACY IN DOUBT', stat: 'DEC 14', source: 'AJP', scene: sceneGlobe, tint: SKY, lon: -81, lat: 25 },
 ];
 
 const BRIEFS: string[] = [
-  'US JET DISABLES BLOCKADE-RUNNER',
-  'NORSE ATLANTIC GROUNDS ALL FLIGHTS',
-  'CHINA: 5-YEAR DEFENCE-ED PLAN',
-  'UN: HUNGER WORSENS IN 16 HOTSPOTS',
-  'DARK EAGLE HYPERSONIC BATTERY READY',
-  'SAUDI JAZAN REFINERY HIT, 1 DEAD',
+  'US JET DISABLES BLOCKADE-RUNNER - CENTCOM',
+  'NORSE ATLANTIC GROUNDS ALL FLIGHTS - AJP',
+  'CHINA: 5-YEAR DEFENCE-ED PLAN - AJP',
+  'UN: HUNGER WORSENS IN 16 HOTSPOTS - FAO',
+  'DARK EAGLE HYPERSONIC BATTERY READY - AJP',
+  'SAUDI JAZAN REFINERY HIT, 1 DEAD - KT',
+  'BLACK FRIDAY ONLINE SEEN AT $12.9BN - ADOBE',
+  'GUKESH-SINDAROV GAME 3 DRAWN 1.5-1.5 - IANS',
+  'BRAR DEBUTS AS INDIA BOWL IN NZ TEST - IANS',
+  'SPAIN SENDS TROOPS TO EL HIERRO - AJP',
+  'NVIDIA CHIP SHIPMENTS IN LIMBO - REUTERS',
+  'DE COS TIPPED AS NEXT ECB CHIEF - AJP',
+  'GAZA: 10 KILLED, HAMAS WEIGHS REPLY - AJP',
+  'HELICOPTERS COLLIDE NEAR EVEREST - AJP',
+  'IRAQ ORDERS KURDISH OIL TAKEOVER - AJP',
+  'FRANCE MAINSTREAM IN TURMOIL - BBC',
+  'FIFA DATA STOLEN IN CYBERATTACK - FIFA',
+  'ANTONELLI TOPS QATAR GP PRACTICE - BBC',
+  'INDIA WOMEN BEAT MALAYSIA 6-2 - IANS',
+  'FRANCE AFP HIT BY CYBERATTACK - AFP',
 ];
 
 function drawCard(cv: Canvas, s: Story, x: number, y: number, w: number, h: number): void {
@@ -468,7 +483,8 @@ function drawCard(cv: Canvas, s: Story, x: number, y: number, w: number, h: numb
   const head = wrapText(s.headline, 19).slice(0, 2);
   head.forEach((ln, i) => drawText(cv, x + 7, y + 81 + i * 17, ln, INK, 2));
   const sub = wrapText(s.sub, 38).slice(0, 2);
-  sub.forEach((ln, i) => drawText(cv, x + 7, y + 117 + i * 10, ln, GREY, 1));
+  sub.forEach((ln, i) => drawText(cv, x + 7, y + 116 + i * 10, ln, GREY, 1));
+  drawText(cv, x + 7, y + 134, s.why, RED, 1);
 }
 
 function drawPage(cv: Canvas): void {
@@ -477,24 +493,28 @@ function drawPage(cv: Canvas): void {
   drawTextCentered(cv, 462, 20, 'FRIDAY 27 NOVEMBER 2026', RED, 5);
   drawTextCentered(cv, 462, 58, 'THE WORLD IN ONE PAGE', INK, 6);
   // date-check box, top right
-  cv.rect(862, 14, 146, 40, WHITE);
-  cv.frame(862, 14, 146, 40, RED, 2);
+  cv.rect(862, 14, 146, 62, WHITE);
+  cv.frame(862, 14, 146, 62, RED, 2);
   drawTextCentered(cv, 935, 18, 'DATE CHECK', RED, 1);
   drawTextCentered(cv, 935, 28, 'FRI 27 NOV 2026', INK, 1);
-  drawTextCentered(cv, 935, 38, 'ALL STORIES THAT DAY', GREY, 1);
-  drawTextCentered(cv, W / 2, 106, '22 STORIES - 16 DRAWN - 9 REGIONS', NAVY, 2);
-  cv.rect(16, 126, W - 32, 3, INK);
+  drawTextCentered(cv, 935, 38, 'LEFT OUT: THANKSGIVING', GREY, 1);
+  drawTextCentered(cv, 935, 48, '26 NOV, SPAIN VOTE', GREY, 1);
+  drawTextCentered(cv, 935, 58, '29 NOV, CYBER MON 30', GREY, 1);
+  drawTextCentered(cv, W / 2, 104, '36 STORIES - 16 DRAWN - 9 REGIONS - 18 SOURCES', NAVY, 2);
+  // timeline strip: the day's turning points
+  cv.rect(16, 122, W - 32, 16, NAVY);
+  drawTextCentered(cv, W / 2, 126, 'THE DAY IN UTC: NZ COUNT LANDS - STORES OPEN 06:00 ET - EU SUMMIT ENDS - GAME 3 DRAWN - STORM PEAK 961K OUT', WHITE, 1);
   // map with numbered pins
-  const box: MapBox = { x: 16, y: 136, w: W - 32, h: 166 };
+  const box: MapBox = { x: 16, y: 144, w: W - 32, h: 120 };
   drawMap(cv, box);
   cv.frame(box.x, box.y, box.w, box.h, INK, 2);
   for (const s of STORIES) drawPin(cv, box, s.lon, s.lat, s.n);
   drawText(cv, box.x + 8, box.y + 6, 'WHERE IT HAPPENED', NAVY, 1);
   // story grid
   const gx = 16;
-  const gy = 310;
+  const gy = 272;
   const cw = 242;
-  const ch = 140;
+  const ch = 146;
   const gap = 8;
   STORIES.forEach((s, i) => {
     const col = i % 4;
@@ -503,21 +523,21 @@ function drawPage(cv: Canvas): void {
   });
   // briefs strip
   const by = gy + 4 * (ch + gap) + 2;
-  drawText(cv, 16, by, 'ALSO ON FRIDAY', RED, 2);
+  drawText(cv, 16, by, 'ALSO ON FRIDAY - 20 MORE STORIES', RED, 2);
   BRIEFS.forEach((b, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const bx = 16 + col * 500;
-    const yy = by + 20 + row * 17;
-    cv.rect(bx, yy, 22, 15, NAVY);
-    drawTextCentered(cv, bx + 11, yy + 4, String(17 + i), WHITE, 1);
-    drawText(cv, bx + 28, yy + 1, b, INK, 2);
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const bx = 16 + col * 334;
+    const yy = by + 19 + row * 12;
+    cv.rect(bx, yy, 22, 11, NAVY);
+    drawTextCentered(cv, bx + 11, yy + 2, String(17 + i), WHITE, 1);
+    drawText(cv, bx + 26, yy + 2, b, INK, 1);
   });
   // footer
-  const fy = by + 76;
+  const fy = by + 104;
   cv.rect(16, fy, W - 32, 2, INK);
-  drawTextCentered(cv, W / 2, fy + 8, 'SOURCES: REUTERS - AP - BBC - BLOOMBERG - CENSUS - WHO - AAD - ICC - AJP', GREY, 1);
-  drawTextCentered(cv, W / 2, fy + 20, 'EVERY STORY HAPPENED OR WAS FIRST REPORTED ON FRIDAY 27 NOVEMBER 2026', NAVY, 1);
+  drawTextCentered(cv, W / 2, fy + 6, 'SOURCES: REUTERS - AP - BBC - BLOOMBERG - CENSUS - WHO - AAD - ICC - IANS - ADOBE - FAO - AFP - AJP', GREY, 1);
+  drawTextCentered(cv, W / 2, fy + 16, 'EVERY STORY HAPPENED OR WAS FIRST REPORTED ON FRIDAY 27 NOVEMBER 2026', NAVY, 1);
 }
 
 // ---- PNG encoding ----------------------------------------------------
