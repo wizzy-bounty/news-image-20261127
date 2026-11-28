@@ -1,6 +1,8 @@
 import math
 import os
 import struct
+
+# Deterministic renderer: identical inputs always produce identical PNG bytes.
 import zlib
 
 W = 1024
